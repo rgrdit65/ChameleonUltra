@@ -438,7 +438,7 @@ endif
 ifndef APP_FW_VER_MINOR
 $(error APP_FW_VER_MINOR is not defined, please define it)
 endif
-CFLAGS += -DAPP_FW_VER_MAJOR=$(APP_FW_VER_MAJOR) -DAPP_FW_VER_MINOR=$(APP_FW_VER_MINOR)
+CFLAGS += -DAPP_FW_VER_MAJOR=2 -DAPP_FW_VER_MINOR=3
 
 # C++ flags common to all targets
 CXXFLAGS += $(OPT)
