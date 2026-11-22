@@ -430,6 +430,8 @@ CFLAGS += -fno-builtin -fshort-enums
 
 # Versioning flags
 CFLAGS += -DGIT_VERSION=\"$(GIT_VERSION)\"
+APP_FW_VER_MAJOR = 2
+APP_FW_VER_MINOR = 3
 ifndef APP_FW_VER_MAJOR
 $(error APP_FW_VER_MAJOR is not defined, please define it)
 endif
