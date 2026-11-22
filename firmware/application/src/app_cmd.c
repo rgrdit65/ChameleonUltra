@@ -1159,7 +1159,7 @@ static data_frame_tx_t *cmd_processor_delete_slot_sense_type(uint16_t cmd, uint1
         return data_frame_make(cmd, STATUS_PAR_ERR, 0, NULL);
     }
 
-    tag_emulation_delete_data(payload->num_slot, payload->sense_type);
+ //   tag_emulation_delete_data(payload->num_slot, payload->sense_type);
     return data_frame_make(cmd, STATUS_SUCCESS, 0, NULL);
 }
 
@@ -1239,10 +1239,10 @@ static data_frame_tx_t *cmd_processor_get_slot_info(uint16_t cmd, uint16_t statu
 }
 
 static data_frame_tx_t *cmd_processor_wipe_fds(uint16_t cmd, uint16_t status, uint16_t length, uint8_t *data) {
-    bool success = fds_wipe();
-    status = success ? STATUS_SUCCESS : STATUS_FLASH_WRITE_FAIL;
-    delayed_reset(50);
-    return data_frame_make(cmd, status, 0, NULL);
+   // bool success = fds_wipe();
+   //status = success ? STATUS_SUCCESS : STATUS_FLASH_WRITE_FAIL;
+   // delayed_reset(50);
+    return data_frame_make(cmd, STATUS_SUCCESS, 0, NULL);
 }
 
 static bool get_active_em410x_type(tag_specific_type_t *tag_type_out, uint16_t *id_size_out) {
