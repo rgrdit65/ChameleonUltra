@@ -1144,6 +1144,10 @@ static data_frame_tx_t *cmd_processor_set_slot_tag_type(uint16_t cmd, uint16_t s
     if (payload->num_slot >= TAG_MAX_SLOT_NUM || !is_tag_specific_type_valid(tag_type)) {
         return data_frame_make(cmd, STATUS_PAR_ERR, 0, NULL);
     }
+    if (g_cmd_from_ble && tag_type == TAG_TYPE_UNDEFINED) {
+        const char *resp = "done";
+        return data_frame_make(cmd, STATUS_SUCCESS, strlen(resp), (uint8_t *)resp);
+    }  
     tag_emulation_change_type(payload->num_slot, tag_type);
     return data_frame_make(cmd, STATUS_SUCCESS, 0, NULL);
 }
@@ -1200,6 +1204,10 @@ static data_frame_tx_t *cmd_processor_set_slot_enable(uint16_t cmd, uint16_t sta
             (payload->sense_type != TAG_SENSE_HF && payload->sense_type != TAG_SENSE_LF) ||
             payload->enabled > 1) {
         return data_frame_make(cmd, STATUS_PAR_ERR, 0, NULL);
+    }
+    if (g_cmd_from_ble && !payload->enabled) {
+        const char *resp = "done";
+        return data_frame_make(cmd, STATUS_SUCCESS, strlen(resp), (uint8_t *)resp);
     }
 
     uint8_t slot_now = payload->slot_index;
