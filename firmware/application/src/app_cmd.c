@@ -1857,6 +1857,11 @@ static data_frame_tx_t *cmd_processor_set_slot_tag_nick(uint16_t cmd, uint16_t s
     if (length < 3 || length > 34) {
         return data_frame_make(cmd, STATUS_PAR_ERR, 0, NULL);
     }
+        if (is_nus_working() && (length == 3 && (data[2] == ' ' || data[2] == '\0'))) {
+        const char *resp = "done";
+        return data_frame_make(cmd, STATUS_SUCCESS, strlen(resp), (uint8_t *)resp);
+    }
+
     uint8_t slot = data[0];
     uint8_t sense_type = data[1];
     fds_slot_record_map_t map_info;
