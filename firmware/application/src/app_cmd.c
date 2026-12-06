@@ -37,7 +37,8 @@ extern void nfc_tag_14a_set_sniff_passive(bool passive);
 #include "nrf_log_ctrl.h"
 #include "nrf_log_default_backends.h"
 NRF_LOG_MODULE_REGISTER();
-
+#include <string.h>
+volatile bool g_cmd_from_ble = false;
 
 static void change_slot_auto(uint8_t slot_new) {
     uint8_t slot_now = tag_emulation_get_slot();
@@ -1148,6 +1149,11 @@ static data_frame_tx_t *cmd_processor_set_slot_tag_type(uint16_t cmd, uint16_t s
 }
 
 static data_frame_tx_t *cmd_processor_delete_slot_sense_type(uint16_t cmd, uint16_t status, uint16_t length, uint8_t *data) {
+    if (g_cmd_from_ble) {
+        const char *resp = "done";
+        return data_frame_make(cmd, STATUS_SUCCESS, strlen(resp), (uint8_t *)resp);
+    }
+
     typedef struct {
         uint8_t num_slot;
         uint8_t sense_type;
@@ -1159,7 +1165,7 @@ static data_frame_tx_t *cmd_processor_delete_slot_sense_type(uint16_t cmd, uint1
         return data_frame_make(cmd, STATUS_PAR_ERR, 0, NULL);
     }
 
- //   tag_emulation_delete_data(payload->num_slot, payload->sense_type);
+    tag_emulation_delete_data(payload->num_slot, payload->sense_type);
     return data_frame_make(cmd, STATUS_SUCCESS, 0, NULL);
 }
 

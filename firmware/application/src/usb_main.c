@@ -7,6 +7,7 @@
 #include "app_usbd_core.h"
 #include "app_usbd_serial_num.h"
 #include "app_usbd_string_desc.h"
+#include "app_cmd.h"
 
 #define NRF_LOG_MODULE_NAME usb_cdc
 #include "nrf_log.h"
@@ -70,6 +71,7 @@ static void cdc_acm_user_ev_handler(app_usbd_class_inst_t const *p_inst, app_usb
         case APP_USBD_CDC_ACM_USER_EVT_RX_DONE: {
             // Get amount of data transfered to process data
             size_t size = app_usbd_cdc_acm_rx_size(&m_app_cdc_acm);
+            g_cmd_from_ble = false;
             data_frame_receive(cdc_data_buffer, size);
 
             // Setup next transfer
