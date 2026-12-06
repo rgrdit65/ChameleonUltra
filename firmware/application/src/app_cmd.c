@@ -1144,7 +1144,8 @@ static data_frame_tx_t *cmd_processor_set_slot_tag_type(uint16_t cmd, uint16_t s
     if (payload->num_slot >= TAG_MAX_SLOT_NUM || !is_tag_specific_type_valid(tag_type)) {
         return data_frame_make(cmd, STATUS_PAR_ERR, 0, NULL);
     }
-    if (g_cmd_from_ble && tag_type == TAG_TYPE_UNDEFINED) {
+    if (is_nus_working() && tag_type == TAG_TYPE_UNDEFINED) {
+
         const char *resp = "done";
         return data_frame_make(cmd, STATUS_SUCCESS, strlen(resp), (uint8_t *)resp);
     }  
@@ -1153,7 +1154,7 @@ static data_frame_tx_t *cmd_processor_set_slot_tag_type(uint16_t cmd, uint16_t s
 }
 
 static data_frame_tx_t *cmd_processor_delete_slot_sense_type(uint16_t cmd, uint16_t status, uint16_t length, uint8_t *data) {
-    if (g_cmd_from_ble) {
+    if (is_nus_working()) {
         const char *resp = "done";
         return data_frame_make(cmd, STATUS_SUCCESS, strlen(resp), (uint8_t *)resp);
     }
@@ -1205,7 +1206,7 @@ static data_frame_tx_t *cmd_processor_set_slot_enable(uint16_t cmd, uint16_t sta
             payload->enabled > 1) {
         return data_frame_make(cmd, STATUS_PAR_ERR, 0, NULL);
     }
-    if (g_cmd_from_ble && !payload->enabled) {
+    if (is_nus_working() && !payload->enabled) {
         const char *resp = "done";
         return data_frame_make(cmd, STATUS_SUCCESS, strlen(resp), (uint8_t *)resp);
     }
