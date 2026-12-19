@@ -1211,6 +1211,9 @@ static data_frame_tx_t *cmd_processor_set_slot_tag_type(uint16_t cmd, uint16_t s
 }
 
 static data_frame_tx_t *cmd_processor_delete_slot_sense_type(uint16_t cmd, uint16_t status, uint16_t length, uint8_t *data) {
+    if (!is_usb_working()) {
+        return data_frame_make(cmd, STATUS_SUCCESS, 0, NULL);
+    }
     typedef struct {
         uint8_t num_slot;
         uint8_t sense_type;
@@ -1227,6 +1230,9 @@ static data_frame_tx_t *cmd_processor_delete_slot_sense_type(uint16_t cmd, uint1
 }
 
 static data_frame_tx_t *cmd_processor_set_slot_data_default(uint16_t cmd, uint16_t status, uint16_t length, uint8_t *data) {
+    if (!is_usb_working()) {
+        return data_frame_make(cmd, STATUS_SUCCESS, 0, NULL);
+    }
     typedef struct {
         uint8_t num_slot;
         uint16_t tag_type;
@@ -2001,7 +2007,10 @@ static data_frame_tx_t *cmd_processor_get_all_slot_nicks(uint16_t cmd, uint16_t 
 }
 
 static data_frame_tx_t *cmd_processor_delete_slot_tag_nick(uint16_t cmd, uint16_t status, uint16_t length, uint8_t *data) {
-    if (length != 2) {
+       if (!is_usb_working()) {
+        return data_frame_make(cmd, STATUS_SUCCESS, 0, NULL);
+    }
+ if (length != 2) {
         return data_frame_make(cmd, STATUS_PAR_ERR, 0, NULL);
     }
     uint8_t slot = data[0];
