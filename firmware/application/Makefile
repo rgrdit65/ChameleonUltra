@@ -431,6 +431,9 @@ CFLAGS += -ffunction-sections -fdata-sections -fno-strict-aliasing
 CFLAGS += -fno-builtin -fshort-enums
 
 # Versioning flags
+GIT_VERSION := v2.3.0-47-g05f6294
+APP_FW_VER_MAJOR := 2
+APP_FW_VER_MINOR := 3
 CFLAGS += -DGIT_VERSION=\"$(GIT_VERSION)\"
 ifndef APP_FW_VER_MAJOR
 $(error APP_FW_VER_MAJOR is not defined, please define it)
