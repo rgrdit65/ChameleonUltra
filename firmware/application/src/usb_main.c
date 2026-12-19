@@ -1,6 +1,7 @@
 #include "usb_main.h"
 #include "syssleep.h"
 #include "dataframe.h"
+#include "settings.h"
 
 #include "app_usbd.h"
 #include "app_usbd_cdc_acm.h"
@@ -110,13 +111,14 @@ static void usbd_user_ev_handler(app_usbd_event_type_t event) {
             g_usb_led_marquee_enable = true;
             break;
 
-        case APP_USBD_EVT_POWER_REMOVED:
-            sleep_timer_start(SLEEP_DELAY_MS_USB_POWER_DISCONNECTED);
+              case APP_USBD_EVT_POWER_REMOVED:
+            sleep_timer_start(settings_get_sleep_timeout() * 1000);
             NRF_LOG_INFO("USB power removed");
             g_usb_connected = false;
             g_usb_led_marquee_enable = false;
             app_usbd_stop();
             break;
+
 
         case APP_USBD_EVT_POWER_READY:
             NRF_LOG_INFO("USB ready");
